@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🌸 Cute To-Do 🌸</title>
+<style>
+body{font-family:'Comic Sans MS',sans-serif;background:linear-gradient(135deg,#ffd1dc,#ffe0f0,#d1ffe6);display:flex;justify-content:center;align-items:center;height:100vh;margin:0}
+#app{background:#fff;padding:25px;border-radius:25px;box-shadow:0 15px 30px rgba(0,0,0,0.15);width:95%;max-width:450px}
+h2{text-align:center;margin-bottom:20px;color:#ff6eb4;font-size:28px}
+.row{display:flex;gap:6px;margin-top:5px}
+input,button{padding:12px;border-radius:15px;border:none;font-size:16px;transition:0.3s}
+input{flex:1;outline:none;background:#fff0f5;border:2px solid #ffb6c1}
+input:focus{border-color:#ff69b4;background:#fff}
+button{cursor:pointer}
+.row button{margin-left:8px;background:#ffb6c1;color:#fff;font-weight:bold;box-shadow:0 5px 10px rgba(0,0,0,0.1)}
+.row button:hover{background:#ff69b4;transform:translateY(-2px)}
+ul{list-style:none;padding:0;margin:20px 0;max-height:350px;overflow:auto}
+li{display:flex;justify-content:space-between;align-items:center;margin:8px 0;padding:12px;border-radius:20px;background:linear-gradient(120deg,#ffe6f0,#ffd1dc);box-shadow:0 5px 10px rgba(0,0,0,0.08);transition:0.3s}
+li:hover{transform:scale(1.02)}
+li.done{background:linear-gradient(120deg,#d1ffd6,#a8ffb0);color:#555}
+li.done span{text-decoration:line-through;color:#555}
+li button{margin-left:6px;font-size:15px;padding:6px 10px;border-radius:12px;border:none;cursor:pointer;transition:0.3s}
+.done-btn{background:#a8ffb0;color:#fff}
+.done-btn:hover{background:#6cff80;transform:scale(1.1)}
+.del-btn{background:#ff9ec3;color:#fff}
+.del-btn:hover{background:#ff69b4;transform:scale(1.1)}
+.f{background:#ffb6c1;color:#fff;padding:6px 12px;border-radius:12px;border:none;cursor:pointer;transition:0.3s;margin-left:5px}
+.f:hover{background:#ff69b4;transform:translateY(-2px)}
+.f.active{background:#ff69b4;box-shadow:0 5px 10px rgba(0,0,0,0.1)}
+#x{width:100%;margin-top:12px;background:#ff9ec3;color:#fff;font-weight:bold;padding:12px;border-radius:15px;border:none;transition:0.3s}
+#x:hover{background:#ff69b4;transform:translateY(-2px)}
+</style>
+</head>
+<body>
+<div id="app">
+<h2>🌸 My Cute To-Do 🌸</h2>
+<div class="row"><input id="i" placeholder="Add your cute task..."><button id="a">Add</button></div>
+<ul id="l"></ul>
+<div class="row" style="justify-content:space-between;font-size:14px">
+<span id="c"></span>
+<div><button class="f active" data-f="all">All</button><button class="f" data-f="active">Active</button><button class="f" data-f="done">Done</button></div>
+</div>
+<button id="x">Clear Done</button>
+</div>
+<script>
+const i=document.getElementById('i'),a=document.getElementById('a'),l=document.getElementById('l'),c=document.getElementById('c'),x=document.getElementById('x'),f=document.querySelectorAll('.f'),K='cute_todo';
+let t=JSON.parse(localStorage.getItem(K)||'[]'),F='all';
+const s=_=>localStorage.setItem(K,JSON.stringify(t));
+const r=_=>{l.innerHTML='';let v=t.filter(e=>F=='all'||(F=='active'?!e.done:e.done));if(!v.length)l.innerHTML='<li style="text-align:center;color:#ff69b4;">No tasks</li>';v.forEach(e=>{let li=document.createElement('li');li.className=e.done?'done':'';li.innerHTML=`<span>${e.text}</span><button class="done-btn">✅</button><button class="del-btn">❌</button>`;li.querySelector('.done-btn').onclick=_=>{e.done=!e.done;li.classList.toggle('done');s();r()};li.querySelector('.del-btn').onclick=_=>{t=t.filter(x=>x!==e);s();r()};l.appendChild(li)});c.textContent=`${t.filter(x=>!x.done).length} active / ${t.length}`};
+a.onclick=_=>{if(i.value.trim()){t.unshift({text:i.value.trim(),done:false});i.value='';s();r()}};
+i.onkeydown=e=>{if(e.key=='Enter')a.onclick()};
+x.onclick=_=>{t=t.filter(e=>!e.done);s();r()};
+f.forEach(b=>b.onclick=_=>{f.forEach(x=>x.classList.remove('active'));b.classList.add('active');F=b.dataset.f;r()});
+r();
+</script>
+</body>
+</html>
